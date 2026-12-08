@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    overflow-x: clip;
+    background-color: var(--bg-void);
+    color: var(--ink-white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background-color: var(--bg-void);
+    color: var(--ink-white);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  img,
+  svg,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--cmyk-yellow);
+  outline-offset: 3px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.font-graffiti {
+  font-family: var(--font-graffiti);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Container (with comfortable space for NICKELFOX left rail on lg+) */
+.comic-container {
+  width: min(1240px, 100% - 32px);
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .comic-container {
+    width: min(1180px, 100% - 140px);
+  }
+}
+
+/* DIIMENSIONS / NICKELFOX Skewed Comic Ink Button */
+.comic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border: 2px solid var(--ink-black);
+  transform: skewX(-8deg);
+  box-shadow: 4px 4px 0 var(--ink-black);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition-property: transform, background-color, color;
+  transition-duration: var(--duration-ui);
+  transition-timing-function: var(--ease-snap);
+}
+
+.comic-btn > span,
+.comic-btn > svg {
+  transform: skewX(8deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .comic-btn:hover {
+    transform: skewX(-8deg) translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink-black);
+  }
+}
+
+.comic-btn:active {
+  transform: skewX(-8deg) translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink-black);
+}
+
+/* Skewed Dimension Card Strip */
+.comic-skew {
+  transform: skewX(-6deg);
+  transition-property: transform, background-color, border-color;
+  transition-duration: var(--duration-ui);
+  transition-timing-function: var(--ease-snap);
+}
+
+.comic-skew-inner {
+  transform: skewX(6deg);
+}
+
+/* NICKELFOX CMYK Offset Misprint Frame */
+.cmyk-frame {
+  box-shadow:
+    -6px -6px 0 var(--dim-secondary),
+    6px 6px 0 var(--dim-accent),
+    0 24px 50px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle Ben-Day Comic Halftone Dot Screen */
+.ben-day-screen {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.25px, transparent 1.25px);
+  background-size: 8px 8px;
+}
+
+/* Roxana Diagonal Comic Panel Gutters */
+@media (min-width: 1024px) {
+  .comic-gutter-panel-1 {
+    clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+  }
+  .comic-gutter-panel-2 {
+    clip-path: polygon(26% 0, 100% 0, 74% 100%, 0 100%);
+  }
+  .comic-diagonal-divider {
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
