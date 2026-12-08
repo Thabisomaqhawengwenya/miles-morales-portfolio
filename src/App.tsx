@@ -7,11 +7,13 @@ import CoverHero from './components/CoverHero';
 import MultiverseWork from './components/MultiverseWork';
 import OriginDossier from './components/OriginDossier';
 import SignalFinale from './components/SignalFinale';
+import SpiderVerseLoader from './components/SpiderVerseLoader';
 import SpiderWebShooter from './components/SpiderWebShooter';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
+  const [loaderDone, setLoaderDone] = useState(false);
   const [activeAct, setActiveAct] = useState<ActId>('cover');
   const [activeDimensionId, setActiveDimensionId] = useState<string>('air-zimbabwe');
 
@@ -26,7 +28,7 @@ export default function App() {
     scrollToAct('work');
   };
 
-  // Lenis + GSAP 4-Beat Hero Entrance + Scroll Act Observer
+  // Lenis + Scroll Act Observer
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -65,6 +67,19 @@ export default function App() {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
+    return () => {
+      observer.disconnect();
+      gsap.ticker.remove(tickerFn);
+      lenis.off('scroll', onScroll);
+      lenis.destroy();
+    };
+  }, []);
+
+  // GSAP 4-Beat Hero Entrance synced with SpiderVerseLoader completion
+  useEffect(() => {
+    if (!loaderDone) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.from('.hero-beat-1', { opacity: 0, y: 14, duration: 0.4 })
@@ -73,17 +88,12 @@ export default function App() {
         .from('.hero-beat-4', { opacity: 0, y: 12, duration: 0.4 }, '-=0.25');
     });
 
-    return () => {
-      observer.disconnect();
-      ctx.revert();
-      gsap.ticker.remove(tickerFn);
-      lenis.off('scroll', onScroll);
-      lenis.destroy();
-    };
-  }, []);
+    return () => ctx.revert();
+  }, [loaderDone]);
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-[#07070A] text-[#F6F4EE]">
+      {!loaderDone && <SpiderVerseLoader onComplete={() => setLoaderDone(true)} />}
       <SpiderWebShooter />
       <ComicShellNav activeAct={activeAct} onJump={scrollToAct} />
       <main>
