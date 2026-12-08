@@ -8,6 +8,10 @@
 
 <br />
 
+[![Live Site](https://img.shields.io/badge/LIVE_SITE-miles--morales--portfolio--three.vercel.app-E11428?style=for-the-badge&logo=vercel&logoColor=F6F4EE&labelColor=07070A)](https://miles-morales-portfolio-three.vercel.app/)
+
+<br />
+
 ![Spider Red](https://img.shields.io/badge/SPIDER__RED-%23E11428-E11428?style=for-the-badge&labelColor=07070A)
 ![Void Obsidian](https://img.shields.io/badge/VOID__OBSIDIAN-%2307070A-171720?style=for-the-badge&labelColor=07070A)
 ![CMYK Cyan](https://img.shields.io/badge/CMYK__CYAN-%2300E5FF-00E5FF?style=for-the-badge&labelColor=07070A)
@@ -133,6 +137,7 @@ npm run preview  # Preview production build locally
 
 ## Links & Contact
 
+- **Live Portfolio**: [miles-morales-portfolio-three.vercel.app](https://miles-morales-portfolio-three.vercel.app/)
 - **GitHub**: [@Thabisomaqhawengwenya](https://github.com/Thabisomaqhawengwenya)
 - **LinkedIn**: [Maqhawe Ngwenya](https://www.linkedin.com/in/maqhawe-ngwenya/)
 - **Previous Portfolios**: [maqhawe.vercel.app](https://maqhawe.vercel.app) / [maqhawe-portfolio.vercel.app](https://maqhawe-portfolio.vercel.app)
